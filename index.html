@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug-Hunter RPG | System-Held</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="crt-overlay"></div>
+
+    <div id="game-container">
+        <header class="game-header">
+            <div class="stat-box">LVL: <span id="player-lvl">1</span></div>
+            <div class="stat-box">XP: <span id="player-xp">0</span></div>
+            <div class="stat-box">HP: <span id="player-hp">20/20</span></div>
+            <div class="stat-box">HEALS: <span id="heals-left">5</span>/5</div>
+        </header>
+
+
+        <canvas id="game-canvas"></canvas>
+
+        <footer id="game-ui">
+            <div id="dialog-box">
+                <p id="dialog-text">System wird hochgefahren... Willkommen, Bug-Hunter!</p>
+            </div>
+            <div id="action-menu" class="hidden">
+                <button class="action-btn" id="btn-patch">PATCH (Angriff)</button>
+                <button class="action-btn" id="btn-scan">SCAN (Info)</button>
+                <button class="action-btn" id="btn-clean">CLEAN (Heil)</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

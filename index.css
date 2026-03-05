@@ -1,0 +1,112 @@
+:root {
+    --neon-green: #00ff41;
+    --neon-blue: #00f2ff;
+    --neon-red: #ff3131;
+    --bg-dark: #000a00;
+    --glass-bg: rgba(0, 40, 0, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--neon-green);
+    font-family: 'VT323', monospace;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CRT SCANLINE EFFECT */
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+            rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg,
+            rgba(255, 0, 0, 0.06),
+            rgba(0, 255, 0, 0.02),
+            rgba(0, 0, 255, 0.06));
+    z-index: 100;
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+#game-container {
+    width: 800px;
+    height: 600px;
+    border: 3px solid var(--neon-green);
+    box-shadow: 0 0 15px var(--neon-green);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: #001100;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+    border-bottom: 2px solid var(--neon-green);
+    background: var(--glass-bg);
+    font-size: 1.5rem;
+}
+
+#game-canvas {
+    flex-grow: 1;
+    image-rendering: pixelated;
+    /* Keeps pixels sharp */
+    background-color: #000;
+}
+
+#game-ui {
+    height: 150px;
+    border-top: 2px solid var(--neon-green);
+    padding: 15px;
+    display: flex;
+    gap: 20px;
+}
+
+#dialog-box {
+    flex-grow: 1;
+    border: 1px solid var(--neon-blue);
+    padding: 10px;
+    font-size: 1.3rem;
+    overflow-y: auto;
+    background: var(--glass-bg);
+}
+
+#action-menu {
+    width: 200px;
+    display: grid;
+    gap: 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.action-btn {
+    background: transparent;
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.action-btn:hover {
+    background: var(--neon-blue);
+    color: #000;
+    box-shadow: 0 0 10px var(--neon-blue);
+}
